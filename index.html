@@ -1,130 +1,980 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expendio de huevo OSMA🥚 </title>
-  <style>
-    * {margin:0; padding:0; box-sizing:border-box; font-family:Arial;}
-    body {background:#f8f8ea; line-height:1.6;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Expendio de huevo OSMA 🥚</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff9e6;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+header {
+  background: #ffffff;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.logo-central {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+}
+
+nav {
+  background: #ffffff;
+  padding: 0.8rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.menu-boton {
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+}
+
+.menu-enlaces {
+  display: none;
+  flex-direction: column;
+  padding: 1rem 0;
+  margin-top: 0.5rem;
+  background: #ffffff;
+  border-top: 1px solid #eee;
+}
+
+.menu-enlaces.mostrar {
+  display: flex;
+}
+
+.menu-enlaces a {
+  color: #333;
+  padding: 0.8rem 1.2rem;
+  text-decoration: none;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.menu-enlaces a:hover {
+  color: #e65100;
+  background: #fff9e6;
+}
+
+section {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+  color: #ff8c00;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px solid #ffcc80;
+  padding-bottom: 0.6rem;
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* BOTONES */
+
+.ver-productos-btn {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem auto 0;
+  padding: 1rem 2.5rem;
+  background: #ffb300;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(255,179,0,0.3);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.ver-productos-btn:hover {
+  transform: scale(1.05);
+  background: #ffa000;
+}
+
+.btn-volver {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 2rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ffb300;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-volver:hover {
+  background: #ffa000;
+}
+
+/* CARRUSEL */
+
+.carrusel-seccion {
+  background: #fff3e0;
+  padding: 2rem 1rem;
+  max-width: 100%;
+  border-radius: 0;
+  margin: 0;
+}
+
+.carrusel-contenedor {
+  position: relative;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.carrusel-pista {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.carrusel-slide {
+  min-width: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+
+.carrusel-img {
+  width: 100%;
+  max-width: 400px;
+  height: 280px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.carrusel-nombre {
+  font-size: 1.5rem;
+  color: #e65100;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.carrusel-botones {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.carrusel-btn {
+  pointer-events: auto;
+  background: #ffb300;
+  border: none;
+  color: white;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  margin: 0 0.5rem;
+}
+
+/* LISTA DE PRODUCTOS */
+
+.pagina-productos {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.tarjeta-producto {
+  background: #fff9e6;
+  border-radius: 15px;
+  padding: 1.2rem;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(230,81,0,0.15);
+}
+
+.producto-img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  background: white;
+  padding: 0.5rem;
+}
+
+.producto-nombre {
+  font-size: 1.1rem;
+  color: #5d4037;
+  font-weight: bold;
+}
+
+/* PAGOS */
+
+.pagos {
+  background: #fff3e0;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+/* UBICACIÓN */
+
+.imagen-tienda {
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  margin: 1rem auto;
+  width: 100%;
+  max-width: 600px;
+  display: block;
+}
+
+.boton-mapa {
+  display: inline-block;
+  padding: 16px 28px;
+  background: #4285F4;
+  color: white;
+  font-weight: bold;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.btn-whatsapp {
+  display: block;
+  text-align: center;
+  background: #25d366;
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #5d4037;
+  background: #ffe0b2;
+  margin-top: 2rem;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 768px) {
+  .logo-central {
+    width: 160px;
+    height: 160px;
+  }
+
+  .carrusel-img {
+    height: 200px;
+  }
+
+  .grid-productos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .producto-img {
+    height: 130px;
+  }
+
+  .pagina-productos {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .ver-productos-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+</style>
+</head>
+
+<body id="arriba">
+
+<!-- ENCABEZADO -->
+<header>
+  <img
+    src="https://i.postimg.cc/TYdnj4qx/IMG-5023.jpg"
+    alt="Logo OSMA"
+    class="logo-central">
+</header>
+
+<!-- MENÚ -->
+<nav>
+  <button class="menu-boton" onclick="toggleMenu()">☰</button>
+
+  <div class="menu-enlaces" id="menuLista">
+    <a href="#inicio" onclick="cerrarMenu()">🏁 Inicio</a>
+    <a href="#carrusel" onclick="cerrarMenu()">🥚 Destacados</a>
+
+    <a href="#" onclick="alternarProductos(); cerrarMenu(); return false;">
+      📦 Productos
+    </a>
+
+    <a href="#pagos" onclick="cerrarMenu()">💳 Pagos</a>
+    <a href="#ubicacion" onclick="cerrarMenu()">📍 Ubicación</a>
+    <a href="#contacto" onclick="cerrarMenu()">📲 Contacto</a>
+  </div>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio">
+
+  <h2>Bienvenidos 😊💥</h2>
+
+  <p>
+    ✨ Somos tu expendio de confianza. Ofrecemos productos
+    frescos y precios justos todos los días. ✨
+  </p>
+
+  <br>
+
+  <p style="text-align:center;font-size:1.1rem;color:#6d4c41;">
+    🥇 ¡Los mejores productos! 🥇
+  </p>
+
+  <a href="#carrusel" class="ver-productos-btn">
+    Ver Productos
+  </a>
+
+</section>
+
+<!-- CARRUSEL -->
+<section id="carrusel" class="carrusel-seccion">
+
+  <h2>Productos destacados</h2>
+
+  <div class="carrusel-contenedor">
+
+    <div class="carrusel-pista" id="carruselPista">
+
+      <div class="carrusel-slide">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3SKUeQ8Js69MkBIYuLxV-c6B-XJLhZ3pHltOteuK12Q&s=10"
+          alt="Huevo"
+          class="carrusel-img">
+
+        <h3 class="carrusel-nombre">Huevo</h3>
+      </div>
+
+      <div class="carrusel-slide">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1xkUnKyie9TGBEvSHKwc-8gTF0ay0v9PkQCEtdJk5Lg&s=10"
+          alt="Azúcar"
+          class="carrusel-img">
+
+        <h3 class="carrusel-nombre">Azúcar</h3>
+      </div>
+
+      <div class="carrusel-slide">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7ls8zBVu1-DTY6QmJ11WFQJ4dGjEftcp385okaszBfg&s=10"
+          alt="Sal"
+          class="carrusel-img">
+
+        <h3 class="carrusel-nombre">Sal</h3>
+      </div>
+
+    </div>
+
+    <div class="carrusel-botones">
+      <button class="carrusel-btn" onclick="moverCarrusel(-1)">‹</button>
+      <button class="carrusel-btn" onclick="moverCarrusel(1)">›</button>
+    </div>
+
+  </div>
+
+  <button
+    id="btnVerProductos"
+    class="ver-productos-btn"
+    onclick="alternarProductos()">
+
+    📦 Ver todos los productos
+
+  </button>
+
+</section>
+
+<!-- PÁGINA INDEPENDIENTE DE PRODUCTOS -->
+<section id="productos-seccion" class="pagina-productos" hidden>
+
+  <button class="btn-volver" onclick="volverInicio()">
+    ⬅ Volver al inicio
+  </button>
+
+  <h2>Lista de Productos 🥚🧂🫘</h2>
+
+  <div class="grid-productos">
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrMMPbJ363h-YWT0q_Db5eFCktuuiUKk-qvioRhPdSHPFbXkrzwspPDMZ0&s=10" alt="Huevo" class="producto-img">
+      <h3 class="producto-nombre">🥚 Huevo</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAy0fu_59qWAYZ68fNqrvhw32VH8b-Eki3jDGTE7Ru1g&s=10" alt="Aceite Maravilla" class="producto-img">
+      <h3 class="producto-nombre">🫒 Aceite Maravilla</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThE_o2nHxGwNsFfP7fInduGnQxdJbxtaSQPS5PKB5inA&s" alt="Aceite Nutrioli" class="producto-img">
+      <h3 class="producto-nombre">🫒 Aceite Nutrioli</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW0VhxYbVr8EfoOZGUkmtforA4zzDNAcnanglcuLxSEQ&s=10" alt="Ajo en polvo" class="producto-img">
+      <h3 class="producto-nombre">🧄 Ajo en polvo</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKYynOI-32Ts2ZySL7QnPk8wRNwr0TmGtKE2oSKXckaw&s=10" alt="Ajonjolín" class="producto-img">
+      <h3 class="producto-nombre">Ajonjolín</h3>
+    </div>
+    
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2Z9BAS-PkmIuQXPlkvFT7KZNqrjc22p7PEWlpUlBr5g&s" alt="Anis" class="producto-img">
+      <h3 class="producto-nombre"> Anis</h3>
+    </div>
+
+      <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoWBl9Vlw-bqyq91ALn4pE18z32nHTlmUPpFCIHbEz_w&s=10" alt="Almendra" class="producto-img">
+      <h3 class="producto-nombre"> Almendra</h3>
+    </div>
+
+      <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-D-UubR28AIDtWjaUEBbRtjB6deEFyyiCaHJumhcnJg&s=10" alt="Achiote" class="producto-img">
+      <h3 class="producto-nombre"> Achiote</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMZgk0qsi1018vBP1EFaGScsShnDSllU2pXg&s" alt="Arroz" class="producto-img">
+      <h3 class="producto-nombre">🍚 Arroz</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLIHIc4xDR4-fgajU6vUYYwnT58fQpErSx_PIyKeZdWg&s=10" alt="Azúcar" class="producto-img">
+      <h3 class="producto-nombre">🍬 Azúcar</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://i.postimg.cc/sXFDKBVV/IMG-5075.jpg" alt="Chicharrines" class="producto-img">
+      <h3 class="producto-nombre">🥟 Chicharrines</h3>
+    </div>
+   
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0KZ3r2zR8byFhX7ubSOlfYa5Iiex1vDv93nMZVpWiOQ&s=10" alt="Bicarbonato" class="producto-img">
+      <h3 class="producto-nombre">Bicarbonato</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://ferreteriascasper.com/images/thumbs/0001237_bolsa-para-basura-negra-jumbo-biodegradable_550.jpeg" alt="Bolsa de basura" class="producto-img">
+      <h3 class="producto-nombre">🗑️ Bolsa de basura</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX7Iskf2w3Y8gBb1dW3i0MjJyodICfaASeJ9smQwdGqQ&s=10" alt="Café" class="producto-img">
+      <h3 class="producto-nombre">☕ Café</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6A-DiWasGK0UVkoYEsMh1zxqPMFN8xveLXDu6pMDfSg&s=10" alt="Canela" class="producto-img">
+      <h3 class="producto-nombre">🪵 Canela</h3>
+    </div>
+    
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOH1y__v8YGHiaqjbVyjXY6d3sUsU1VZV1xJYDjj0xQw&s=10" alt="Productos desechables" class="producto-img">
+      <h3 class="producto-nombre">Desechables</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH38Utm1i2SNr10mZ8hiwltT7BbmMBpEk2-3CUw_0cpw&s=10" alt="Raidolitos" class="producto-img">
+      <h3 class="producto-nombre">🦟 Raidolitos</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrC-L7GDtR5jLt13aDNqutikLB7SMslCgOwg7jZhMxvw&s=10" alt="Cebolla en polvo" class="producto-img">
+      <h3 class="producto-nombre">🧅 Cebolla en polvo</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0cSCJF0NVXLCuSVIFa95NNXcPToXBucsMYD5nTR5RPg&s=10" alt="Chapete" class="producto-img">
+      <h3 class="producto-nombre">🧅 Chapete</h3>
+    </div>
+    
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBBEuD-MG3GYyfSk9L3RdsBd6V_9B4nJh7jCAeHDqFUA&s=10" alt="Chile Guajillo" class="producto-img">
+      <h3 class="producto-nombre">🌶️ Chile Guajillo</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRUrUlZ6sZKcmHdLx2Ho62Mdo9xNIeotsJ4_Un8dmp9A&s=10" alt="Chile Chipotle" class="producto-img">
+      <h3 class="producto-nombre">🌶️ Chile Chipotle</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMPEtM_vP4tnZLspGGxD9kBEKEb43FVv5K20cFze6gPQ&s=10" alt="Chile de Árbol" class="producto-img">
+      <h3 class="producto-nombre">🌶️ Chile de Árbol</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLwASHmV_UpuXVy1tRIqGPuIT6uEhaSLxHTAoENaYDbw&s=10" alt="Churritos" class="producto-img">
+      <h3 class="producto-nombre"> Churritos</h3>
+    </div>
+
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB5OIvpZ0XF-uumLKiKQMz29nrpNAjBvi7AWLgJ7lnXA&s=10" alt="Clavo" class="producto-img">
+      <h3 class="producto-nombre">🟤 Clavo</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWnOXZ9XiKdjKs80MEa36wWyn-TWuIEBTKVOeQjIkyYA&s=10" alt="Consomé de Pollo" class="producto-img">
+      <h3 class="producto-nombre">🍗 Consomé de Pollo</h3>
+    </div>
+
+        <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR_UpITlX5ey_4sq2pjZiCXN9ukFLXkf1VaekGQ8ut_g&s=10" alt="Cacahuate" class="producto-img">
+      <h3 class="producto-nombre">Cacahuate</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ7WviMI-Ip5quqKc3Bl-x9YvtRRWoDRDlwm77ZpdR3A&s=10" alt="Cacahuate Navideño " class="producto-img">
+      <h3 class="producto-nombre">Cacahuate Navideño</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqy5gTuQJ9Ehm0Hdiv5vGBlV1Ma_ILtm37izBP4bw98Q&s=10" alt="Comino" class="producto-img">
+      <h3 class="producto-nombre">Comino</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJC1EYdodw9xH577YyRE4pXMNUa_XFplJcMcqdj4L2jQ&s" alt="Croqueta Gatina" class="producto-img">
+      <h3 class="producto-nombre">🐈 Croqueta Gatina</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMeHFrpdvVHGY4z9Fel9CIsvm-BoOxAa_UZ3ntbbhqag&s=10" alt="Croqueta Drupy" class="producto-img">
+      <h3 class="producto-nombre">🐶 Croqueta Drupy</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0gV_xpVHf_NsLCdcOTWf8PYyGXlc-WORgNvSt4cBizw&s=10" alt="Frijol Flor de Mayo" class="producto-img">
+      <h3 class="producto-nombre">🫘 Frijol Flor de Mayo</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgAIcr0E15s4NcDwpzvK47Wcw__iR1pA1Eh9C84ahJ2w&s=10" alt="Frijol Mantequilla" class="producto-img">
+      <h3 class="producto-nombre">🫘 Frijol Mantequilla</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0352mZVeS8eZjTJVO5Tc47Ipa9-66T8_0FLYBaQ5q_w&s=10" alt="Frijol Michigan" class="producto-img">
+      <h3 class="producto-nombre">🫘 Frijol Michigan</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB0rDX6b1mx6Wu-DVkE4I6DasC_bUPTXwWr0n1m2izYQ&s=10" alt="Frijol Negro" class="producto-img">
+      <h3 class="producto-nombre">🫘 Frijol Negro</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFByDANdYs7Csprb0xbgFHoua7Eaz1O-UkJ4G5MG8Whw&s" alt="Frijol Pinto" class="producto-img">
+      <h3 class="producto-nombre">🫘 Frijol Pinto</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://i.postimg.cc/TPHGHKfF/IMG-5083.jpg" alt="Galleta Animalito" class="producto-img">
+      <h3 class="producto-nombre">🍪 Galleta Animalito</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://i.postimg.cc/Qxq2yFqQ/IMG-2525.jpg" alt="Gomitas" class="producto-img">
+      <h3 class="producto-nombre">🍬 Gomitas</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF7g6Un2VTklZi1XY-gO5iOZRRKXNoMEBBEvWdPS5wCQ&s=10" alt="Harina" class="producto-img">
+      <h3 class="producto-nombre">🌾 Harina</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo1kcetENYB2Tdx0GvaUlG4tPqzEpVFM161IDIrLqdOA&s=10" alt="Lenteja" class="producto-img">
+      <h3 class="producto-nombre">🟢 Lenteja</h3>
+    </div>
+    
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGTD1rVPeuFsq2g5gYP5WgwZd_xV7UI8ZS468tHPkIlg&s=10" alt="Maruchan" class="producto-img">
+      <h3 class="producto-nombre"> Maruchan</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_p2RfPt47H6h5ghD6KoI2eQ1iEa3xy_OzAt4au-RgCw&s" alt="Maruchan Ramen" class="producto-img">
+      <h3 class="producto-nombre"> Maruchan Ramen</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzM2u-3ynZGV9kwATMwdjC11XegsZ1gcxEBKe_Vs2q2g&s" alt="Maizena" class="producto-img">
+      <h3 class="producto-nombre">🌽 Maízena</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3F5CpFZy8w1RlR1lPgLkAvH5cbKFyGV-rdWpdz_ZjX_ysio2O6nhLHHkk&s=10" alt="Maíz para atole" class="producto-img">
+      <h3 class="producto-nombre">🌽 Maíz para atole</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgmKa5ISZotPHzYDhPBzzTkWAiCiqrOcEadJteNMckEg&s=10" alt="Orégano" class="producto-img">
+      <h3 class="producto-nombre">🌿 Orégano</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo_fJ4tdSY7HNl9MrSCrNUKXTfUv3MvBTMngHQhcDaHQ&s=10" alt="Papas Fritas" class="producto-img">
+      <h3 class="producto-nombre">🫓 Papas Fritas</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYC8-cJToDFL0anz1Rdvhtlxy3BQtkMS2TXptMHj27HA&s=10" alt="Pan Molido" class="producto-img">
+      <h3 class="producto-nombre">🫓 Pan Molido</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://i.postimg.cc/GhNFrQz0/IMG-5079.jpg" alt="Papel Higiénico" class="producto-img">
+      <h3 class="producto-nombre">🧻 Papel Higiénico</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsSoZWVCCkpWEb1B6H6k0wkyGxWniJmuzuKp1zcnfqoA&s=10" alt="Pasta para chicharrines" class="producto-img">
+      <h3 class="producto-nombre">🥟 Pasta para chicharrines</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgORSeGGqaT8ucEaNNUcROeN2WNdaulnUwZIW6xbYLJQ&s=10" alt="Pimienta" class="producto-img">
+      <h3 class="producto-nombre">⚫ Pimienta</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7NMJ4RYFRpuZZ4eWpM5FvzHNs36XViHTJTJjd623DlQ&s=10" alt="Chía" class="producto-img">
+      <h3 class="producto-nombre">🌱 Chía</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG7D0kN_17NFgNdr5NVkhoDBmDvrQTsF_A-yLdrAcDAA&s=10" alt="Veladoras" class="producto-img">
+      <h3 class="producto-nombre">🕯️ Veladoras</h3>
+    </div>
+
+        <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw0oxhwjr7abETr6fwm90ACg1P6JZjCyal2oB74qlPgg&s=10" alt="Royal" class="producto-img">
+      <h3 class="producto-nombre"> Royal</h3>
+    </div>
+   
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBNT0QO8vPlBp6tK1N5ulEOy0NWqGZniXLclOVUKObiw&s=10" alt="Soya" class="producto-img">
+      <h3 class="producto-nombre"> Soya</h3>
+    </div>
+
+        <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6Wx9LV09FDRZbovhGLAcVwO0wawl6pbsPrr4jwVefpQ&s=10" alt="Salsa Botanera" class="producto-img">
+      <h3 class="producto-nombre">Salsa Botanera</h3>
+    </div>
+
+     <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWPuqgyNhiB-cHv5uqEoa8waWZmtExXFof8qk-ytEJ-A&s=10" alt="Salsa valentina" class="producto-img">
+      <h3 class="producto-nombre">Salsa Valentina</h3>
+    </div>
+
+    <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP5LuvuVzJ1XOmcgsDQOYeWgTvLkyExVkLZCevdY97NQ&s=10" alt="Chetos" class="producto-img">
+      <h3 class="producto-nombre"> Chetos</h3>
+    </div>
+       <div class="tarjeta-producto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLFyiAENMhdVnXoL8FFDswyPjVD0aDWg1rYEHuIaP3vg&s=10" alt="Vainilla" class="producto-img">
+      <h3 class="producto-nombre">Vainilla</h3>
+    </div>
+
+  </div>
+
+  <button class="btn-volver" onclick="volverInicio()" style="margin-top:2rem;">
+    ⬅ Volver al inicio
+  </button>
+
+</section>
+
+<!-- PAGOS -->
+<section id="pagos">
+
+  <h2>💳 Tipos de Pago </h2>
+
+  <div class="pagos">
+
+    <p style="font-size:1.2rem;margin-bottom:0.8rem;">
+      <strong>💵 En efectivo</strong>
+    </p>
+
+    <p style="font-size:1.2rem;margin-bottom:0.8rem;">
+      <strong>📲 Transferencia</strong>
+    </p>
+
+    <p style="font-size:1.2rem;margin-bottom:1rem;">
+      <strong>💳 Con Tarjeta</strong>
+    </p>
+
+    <hr style="margin:1rem 0;border:none;border-top:1px solid #ffcc80;">
+
+    <p style="font-weight:bold;color:#d84315;font-size:1.05rem;">
+      Recuerda que también contamos con recargas telefónicas
+      y pagos de servicios sin comisión extra. <p>
+      <p style="font-weight:bold;color:#d84315;font-size:1.00rem;">(en la compra mínima de $50)
+    </p>
+
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+
+  <h2>¿Dónde estamos? 📍🏬</h2>
+
+  <p>
+    Calle Principal de Torija, por la gasera,
+    enfrente de la tortillería 🫓
+  </p>
+
+  <br>
+
+  <p>
+    <strong>Horario:</strong>
+    Lunes a Viernes 8:00 - 17:00 |
+    Sábado 9:00 - 17:00
+  </p>
+
+  <h3 style="margin-top:1.5rem;">
+    📸 Foto de nuestro local
+  </h3>
+
+  <img
+    src="https://i.postimg.cc/V6YB3c9C/IMG-2915.jpg"
+    alt="Frente de la tienda"
+    class="imagen-tienda">
+
+  <div style="text-align:center;margin-top:1.5rem;">
+
+    <a
+      href="https://maps.app.goo.gl/aM9dNxaQax4j3xWU9"
+      target="_blank"
+      rel="noopener"
+      class="boton-mapa">
+
+      📍 Ver ubicación en Google Maps
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+
+  <h2>Contáctanos 📲</h2>
+
+  <a
+    class="btn-whatsapp"
+    href="https://wa.me/5212221079094"
+    target="_blank"
+    rel="noopener">
+
+    💬 Escribir por WhatsApp
+
+  </a>
+
+  <p><strong>Teléfono:</strong> 2221079094</p>
+  <p><strong>Email:</strong> osmaexpendio@gmail.com</p>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+
+  © 2026 Expendio de huevo OSMA |
+  Todos los derechos reservados
+
+</footer>
+
+<script>
+
+// MENÚ
+function toggleMenu() {
+  document.getElementById('menuLista')
+    .classList.toggle('mostrar');
+}
+
+function cerrarMenu() {
+  document.getElementById('menuLista')
+    .classList.remove('mostrar');
+}
+
+// ABRIR PÁGINA DE TODOS LOS PRODUCTOS
+function alternarProductos() {
+
+  const paginaProductos =
+    document.getElementById('productos-seccion');
+
+  // Ocultar todos los elementos principales
+  Array.from(document.body.children).forEach(elemento => {
+
+    if (
+      elemento !== paginaProductos &&
+      elemento.tagName !== 'SCRIPT'
+    ) {
+      elemento.hidden = true;
     }
 
-    header {background:#2c3e50; color:white; padding:1.2rem; text-align:center;}
-    nav {background:#34495e; padding:0.8rem; text-align:center;}
-    nav a {color:white; margin:0 1rem; text-decoration:none;}
-    section {max-width:900px; margin:1.5rem auto; padding:1rem; background:white; border-radius:8px;}
-    h2 {color:#2c3e50; margin-bottom:1rem; border-bottom:2px solid #eee; padding-bottom:0.5rem;}
-    .precio {display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #eee;}
-    .btn-whatsapp {display:block; text-align:center; background:#25d366; color:white; padding:0.8rem; border-radius:5px; text-decoration:none; font-weight:bold; margin:1rem 0;}
-    footer {text-align:center; padding:1rem; color:#666; font-size:0.9rem;}
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Expendio de huevo OSMA 🥚🫘🥫</h1>
-    <p>💯Calidad y confianza💯</p>
-  </header>
+  });
 
-  <nav>
-    <a href="#inicio">Inicio🏁</a>
-    
-    <a href="#productos">Productos🥚</a>
-    
-    <a href="#ubicacion">Ubicación 📍</a>
-    <a href="#contacto">Contacto 📲</a>
-  </nav>
+  // Mostrar únicamente la lista de productos
+  paginaProductos.hidden = false;
 
-  <section id="inicio">
-    <h2>Bienvenidos 😊💥</h2>
-    <p>✨Somos tu expendio de confianza. Ofrecemos productos frescos y precios justos todos los días.✨</p>
-  </section>
+  // Subir al inicio
+  window.scrollTo({
+    top: 0,
+    behavior: 'auto'
+  });
 
-  <section id="productos">
-<h2>Lista de Productos 🥚🧂🫘</h2>
-<div class="precio"><span>Aceite Maravilla</span></div>
-<div class="precio"><span>Aceite Nutrioli</span></div>
-<div class="precio"><span>Ajo en polvo🧄</span></div>
-<div class="precio"><span>Ajonjolin</span></div>
-<div class="precio"><span>Arroz 🍚</span></div>
-<div class="precio"><span>Azúcar</span></div>
-<div class="precio"><span>Bolsa de Chicharrines</span></div>
-<div class="precio"><span>Bolsa negra para basura  (chica)</span></div>
-<div class="precio"><span>Cafe Para Hervir ☕️</span></div>
-<div class="precio"><span>Canela</span></div>
-<div class="precio"><span>Caja de Raidolitos   (Raid 10 espirales)</span></div>
-<div class="precio"><span>Cebolla en polvo 🧅</span></div>
-<div class="precio"><span>Chile Seco Guajillo🌶️</span></div>
-<div class="precio"><span>Chile Seco Chipotle🌶️</span></div>
-<div class="precio"><span>Chile Seco de Arbol🌶️</span></div>
-<div class="precio"><span>Clavo</span></div>
-<div class="precio"><span>Consome de Pollo</span></div>
-<div class="precio"><span>Croqueta Gatina 🐈</span></div>
-<div class="precio"><span>Croqueta Drupy🐶</span></div>
-<div class="precio"><span>Frijol Flor de Mayo🫘</span></div>
-<div class="precio"><span>Frijol Mantequilla🫘</span></div>
-<div class="precio"><span>Frijol Michigan🫘</span></div>
-<div class="precio"><span>Frijol Negro 🫘</span></div>
-<div class="precio"><span>Frijol Pinto🫘</span></div>
-<div class="precio"><span>Galleta Animalito 🦏🦓</span></div>
-<div class="precio"><span>Gomitas (variedad)🐼🐍🛟</span></div>
-<div class="precio"><span>Harina🌾</span></div>
-<div class="precio"><span>Huevo 🥚</span></div>
-<div class="precio"><span>Lenteja</span></div>
-<div class="precio"><span>Maiz Azul para atole🍵</span></div>
-<div class="precio"><span>Oregano</span></div>
-<div class="precio"><span>Pan Molido🫓</span></div>
-<div class="precio"><span>Papel Higienico</span></div>
-<div class="precio"><span>Pasta para chicharrines</span></div>
-<div class="precio"><span>Pimienta</span></div>
-<div class="precio"><span>Riko Pollo</span></div> 
-<div class="precio"><span>Royal</span></div>
-<div class="precio"><span>Sal🧂</span></div>
-<div class="precio"><span>Salsa Valentina🔥</span></div>
-<div class="precio"><span>Sopa  Italpasta 🍲</span></div>
-<div class="precio"><span>Sopa Maruchan</span></div>
-<div class="precio"><span>Soya</span></div>
-  </section>
+}
 
-  <section id="ubicacion">
-    <h2>¿Dónde estamos?📍🏬</h2>
-    <p>Calle Principal de Torija, por la gasera, enfrente de la tortillería🫓</p>
-    <p>Horario: Lunes a Viernes 8:00 - 17:00 | Sabado 9:00  :00</p>
+// VOLVER AL INICIO
+function volverInicio() {
 
-       <!-- 📸 FOTO DE LA TIENDA AQUÍ -->
-    <div style="margin: 15px 0;">
-      <h3>📸</h3>
-      <img 
-        src="https://i.postimg.cc/V6YB3c9C/IMG-2915.jpg" 
-        alt="Frente de la tienda" 
-        style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);"
-        loading="lazy"
-           >
-    </div>
+  const paginaProductos =
+    document.getElementById('productos-seccion');
 
-    <!-- 🗺️ Botón de ubicación SIN fallos -->
-    <div style="text-align:center; margin:20px 0;">
-        <a href="https://maps.app.goo.gl/aM9dNxaQax4j3xWU9" 
-           target="_blank" 
-           rel="noopener noreferrer"
-           style="display:inline-block; padding:14px 24px; background:#4285F4; color:white; font-weight:bold; border-radius:8px; text-decoration:none; font-size:16px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
-            📍 Ver ubicación en Google Maps
-        </a>
-    </div>
+  // Ocultar lista de productos
+  paginaProductos.hidden = true;
 
-    <p style="text-align:center; font-size:0.9em; color:#555;">Toca el botón para ver el mapa y llegar fácilmente</p>
-</section>
-  
+  // Mostrar nuevamente la página principal
+  Array.from(document.body.children).forEach(elemento => {
 
-  <section id="contacto">
-    <h2>Contáctanos📲</h2>
-    <a class="btn-whatsapp" href="https://wa.me/5212221079094" target="_blank">Escribir por WhatsApp</a>
-    <p>Teléfono: 2221079094</p>
-    <p>Email: 
-      osmaexpendio@gmail.com</p>
-  </section>
+    if (elemento.tagName !== 'SCRIPT') {
+      elemento.hidden = false;
+    }
 
-  <footer>© 2026 Expendio de huevo OSMA| Todos los derechos reservados</footer>
-  
+  });
+
+  // Asegurar que los productos permanezcan ocultos
+  paginaProductos.hidden = true;
+
+  cerrarMenu();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'auto'
+  });
+
+}
+
+// CARRUSEL
+let posicion = 0;
+
+const slides =
+  document.querySelectorAll('.carrusel-slide');
+
+const totalSlides = slides.length;
+
+function moverCarrusel(direccion) {
+
+  if (totalSlides === 0) return;
+
+  posicion += direccion;
+
+  if (posicion < 0) {
+    posicion = totalSlides - 1;
+  }
+
+  if (posicion >= totalSlides) {
+    posicion = 0;
+  }
+
+  const pista =
+    document.getElementById('carruselPista');
+
+  pista.style.transform =
+    `translateX(-${posicion * 100}%)`;
+
+}
+
+// CARRUSEL AUTOMÁTICO
+setInterval(() => {
+
+  // No avanzar si el carrusel está oculto
+  const carrusel =
+    document.getElementById('carrusel');
+
+  if (!carrusel.hidden) {
+    moverCarrusel(1);
+  }
+
+}, 5000);
+
 </script>
+
 </body>
 </html>
